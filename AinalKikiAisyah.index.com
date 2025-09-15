@@ -1,15 +1,24 @@
 function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  
-  // Tangkap data dari form
-  var nama = e.parameter.namaLengkap;
-  var email = e.parameter.email;
-  var telepon = e.parameter.nomorTelepon;
-  var alamat = e.parameter.alamat;
+  // Mendapatkan sheet aktif di spreadsheet
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
 
-  // Simpan data ke sheet
-  sheet.appendRow([new Date(), nama, email, telepon, alamat]);
+  // Ambil data dari form
+  const nama = e.parameter.namaLengkap;
+  const email = e.parameter.email;
+  const telepon = e.parameter.nomorTelepon;
+  const alamat = e.parameter.alamat;
 
-  // Respon sukses
-  return ContentService.createTextOutput("Sukses").setMimeType(ContentService.MimeType.TEXT);
+  // Tambahkan data ke baris baru
+  sheet.appendRow([
+    new Date(),  // Timestamp
+    nama,
+    email,
+    telepon,
+    alamat
+  ]);
+
+  // Response sukses
+  return ContentService
+    .createTextOutput("Sukses")
+    .setMimeType(ContentService.MimeType.TEXT);
 }
